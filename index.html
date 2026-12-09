@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyLens by Nikith Padmanabhuni — Free All-in-One Study App for Every Student</title>
+<meta name="description" content="StudyLens is a free all-in-one study website by Nikith Padmanabhuni: scan practice questions with camera OCR, step-by-step explanations, spaced-repetition flashcards, quizzes from your notes, study planner, exam countdown, focus timer and progress tracking. No signup, private, works offline. made by nikith padmanabhuni">
+<meta name="author" content="Nikith Padmanabhuni">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="StudyLens, free study app, flashcards, spaced repetition, quiz generator, study planner, OCR homework helper, focus timer, Nikith Padmanabhuni">
+<link rel="canonical" href="https://study-lens-nikith.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StudyLens — Free All-in-One Study App">
+<meta property="og:description" content="Scan, understand, remember: flashcards with spaced repetition, quizzes, planner, focus timer — free, no signup, private. made by nikith padmanabhuni">
+<meta property="og:url" content="https://study-lens-nikith.vercel.app/">
+<meta property="og:image" content="https://study-lens-nikith.vercel.app/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#10243e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Nikith Padmanabhuni","url":"https://nikithpadmanabhuni.vercel.app/","sameAs":["https://www.linkedin.com/in/nikith-padmanabhuni-a3137b312/","https://github.com/nikithpadmanabhuni"]},{"@type":"WebSite","name":"StudyLens","url":"https://study-lens-nikith.vercel.app/","author":{"@type":"Person","name":"Nikith Padmanabhuni"}},{"@type":"WebApplication","name":"StudyLens","applicationCategory":"EducationalApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"featureList":"Camera OCR, step-by-step explanations, spaced-repetition flashcards, quiz generator, notes, study planner, exam countdown, focus timer, calculators, progress analytics, offline PWA"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is StudyLens?","acceptedAnswer":{"@type":"Answer","text":"StudyLens is a free all-in-one study website for practice and homework: camera OCR, step-by-step explanations, spaced-repetition flashcards, quizzes from your own notes, a study planner, exam countdown, focus timer and progress tracking."}},{"@type":"Question","name":"Is StudyLens free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Yes, StudyLens is completely free with no signup. Your notes, flashcards and progress are stored privately in your own browser and can be exported or deleted at any time."}},{"@type":"Question","name":"Can StudyLens be used during a live exam?","acceptedAnswer":{"@type":"Answer","text":"No. StudyLens is designed for learning, homework and practice, not for live examinations."}},{"@type":"Question","name":"Does StudyLens work offline?","acceptedAnswer":{"@type":"Answer","text":"After the first visit, StudyLens can be installed as an app and its notes, flashcards, quizzes, planner and timer work offline. Camera OCR needs an internet connection to load its library."}}]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#dashboard">Skip to dashboard</a>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="StudyLens home"><span class="lens" aria-hidden="true"></span><span>StudyLens</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#dashboard">Dashboard</a><a href="#workspace">Solve</a><a href="#notes">Notes</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#planner">Planner</a><a href="#focus">Focus</a><a href="#tools">Tools</a><a href="#progress">Progress</a>
+  </nav>
+  <div class="creator">Nikith Padmanabhuni</div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-copy">
+      <p class="kicker">Free · No signup · Private · Works offline</p>
+      <h1 id="page-title">One study app for every student.</h1>
+      <p class="definition">StudyLens turns your own practice material into a complete revision system: scan questions with the camera, understand them step by step, save notes, revise with spaced-repetition flashcards, test yourself with auto-made quizzes, plan to your exam date and focus with a timer — all free, with your data kept only on your device.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#workspace">Start studying</a>
+        <button class="button ghost" id="demoQuestion" type="button">Try a sample</button>
+        <button class="button ghost" id="installApp" type="button" hidden>Install app</button>
+      </div>
+      <p class="honesty">For learning, homework and practice only — not for live examinations. No tool can guarantee marks; always verify important answers with your textbook or teacher.</p>
+    </div>
+    <div class="hero-board" aria-label="StudyLens workflow">
+      <div class="scan-card"><span>01</span><strong>Scan</strong><p>Camera or image OCR</p></div>
+      <div class="scan-card"><span>02</span><strong>Understand</strong><p>Hints before answers</p></div>
+      <div class="scan-card"><span>03</span><strong>Remember</strong><p>Spaced repetition</p></div>
+      <div class="scan-card"><span>04</span><strong>Test &amp; plan</strong><p>Quizzes + exam planner</p></div>
+    </div>
+  </section>
+
+  <section id="dashboard" aria-labelledby="dashboard-title">
+    <div class="section-heading"><p class="kicker">Dashboard</p><h2 id="dashboard-title">Today at a glance</h2></div>
+    <div class="stats" aria-label="Your progress summary">
+      <article><strong id="statStreak">0</strong><span>day streak</span></article>
+      <article><strong id="statDue">0</strong><span>cards due today</span></article>
+      <article><strong id="statSolved">0</strong><span>questions studied</span></article>
+      <article><strong id="statNotes">0</strong><span>saved notes</span></article>
+      <article><strong id="statCards">0</strong><span>flashcards</span></article>
+      <article><strong id="statFocus">0m</strong><span>focus time</span></article>
+    </div>
+    <div class="grid two">
+      <section class="panel" aria-labelledby="today-title">
+        <h3 id="today-title">Today's plan</h3>
+        <div id="todayPlan" class="list-box">Loading…</div>
+        <div class="button-row wrap">
+          <a class="button primary" href="#flashcards">Review due cards</a>
+          <a class="button" href="#quiz">Take a quiz</a>
+          <a class="button" href="#focus">Start focus</a>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="exam-title">
+        <h3 id="exam-title">Exam countdown</h3>
+        <div id="examBox" class="list-box">No exam date set yet.</div>
+        <form id="examForm" class="inline-form">
+          <label>Exam name<input id="examName" placeholder="e.g. Maths final" required></label>
+          <label>Date<input id="examDate" type="date" required></label>
+          <button class="button primary" type="submit">Set exam</button>
+        </form>
+        <p class="muted small">StudyLens spreads your topics and due cards across the days left.</p>
+      </section>
+    </div>
+  </section>
+
+  <section id="workspace" aria-labelledby="workspace-title">
+    <div class="section-heading"><p class="kicker">Solve &amp; understand</p><h2 id="workspace-title">Scan a question. Learn the method.</h2></div>
+    <div class="grid">
+      <section class="panel" aria-labelledby="camera-title">
+        <div class="panel-head"><h3 id="camera-title">Camera scanner</h3><span class="badge">Practice only</span></div>
+        <div class="camera-frame">
+          <video id="cameraVideo" autoplay playsinline muted aria-label="Camera preview"></video>
+          <img id="capturedImage" alt="Captured practice question" hidden>
+          <div id="cameraPlaceholder" class="camera-placeholder"><strong>Point the camera at one practice question</strong><span>Good light and straight text improve OCR.</span></div>
+          <div class="scan-line" aria-hidden="true"></div>
+        </div>
+        <canvas id="captureCanvas" hidden></canvas>
+        <div class="button-row wrap">
+          <button class="button primary" id="startCamera" type="button">Open camera</button>
+          <button class="button" id="capturePhoto" type="button" disabled>Capture</button>
+          <button class="button" id="stopCamera" type="button" disabled>Stop</button>
+        </div>
+        <label class="upload">Upload question image<input id="imageUpload" type="file" accept="image/*"></label>
+        <button class="button accent wide" id="runOcr" type="button" disabled>Read text from image</button>
+        <p id="cameraStatus" class="status" role="status">Camera is off. Images are read in your browser, never uploaded.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="question-title">
+        <h3 id="question-title">Question and learning mode</h3>
+        <label>Practice or homework question
+          <textarea id="questionText" rows="6" placeholder="Type or scan a question. Example: Solve x² + 5x + 6 = 0"></textarea>
+        </label>
+        <div class="form-grid">
+          <label>Subject<select id="subject"><option>Mathematics</option><option>Science</option><option>Computer Science</option><option>English</option><option>Social Science</option><option>General</option></select></label>
+          <label>Level<select id="level"><option>School</option><option>Intermediate</option><option>Degree</option><option>Competitive exam practice</option></select></label>
+          <label>Mode<select id="mode"><option value="steps">Step-by-step</option><option value="hint">Hint ladder</option><option value="summary">Short summary</option><option value="quiz">Quiz me</option></select></label>
+          <label>Language<select id="language"><option>English</option><option>Simple English</option><option>Telugu-English</option></select></label>
+        </div>
+        <button class="button primary wide big" id="explainButton" type="button">Explain this question</button>
+        <div class="chips" aria-label="Sample questions">
+          <button type="button" data-sample="Solve x² + 5x + 6 = 0">Quadratic equation</button>
+          <button type="button" data-sample="Solve 3x + 7 = 22">Linear equation</button>
+          <button type="button" data-sample="What is 15% of 240?">Percentage</button>
+          <button type="button" data-sample="Explain photosynthesis in simple words">Photosynthesis</button>
+          <button type="button" data-sample="What is HTML and why is it used?">HTML</button>
+          <button type="button" data-sample="Calculate 48 / 6 + 3^2">Arithmetic</button>
+        </div>
+      </section>
+
+      <section class="panel span2" aria-labelledby="answer-title">
+        <div class="panel-head"><h3 id="answer-title">Explanation</h3><span id="confidence" class="badge neutral">Ready</span></div>
+        <div id="answerBox" class="answer-box" tabindex="0"><p class="muted">Your explanation will appear here with the method, key idea and a practice check. In Hint ladder mode you reveal one hint at a time and rate your confidence before seeing the answer.</p></div>
+        <div class="button-row wrap">
+          <button class="button" id="nextHint" type="button" hidden>Next hint</button>
+          <button class="button" id="showAnswer" type="button" hidden>Show full answer</button>
+          <button class="button" id="speakAnswer" type="button">Listen</button>
+          <button class="button" id="copyAnswer" type="button">Copy</button>
+          <button class="button" id="saveNote" type="button">Save note</button>
+          <button class="button" id="makeFlashcard" type="button">Make flashcard</button>
+          <button class="button" id="downloadAnswer" type="button">Download</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="notes" aria-labelledby="notes-title">
+    <div class="section-heading"><p class="kicker">Notes</p><h2 id="notes-title">Your notes, searchable and yours</h2></div>
+    <div class="grid two">
+      <section class="panel" aria-labelledby="note-editor-title">
+        <h3 id="note-editor-title">Write a note</h3>
+        <form id="noteForm">
+          <label>Title<input id="noteTitle" required placeholder="e.g. Quadratic formula"></label>
+          <div class="form-grid">
+            <label>Subject<select id="noteSubject"><option>Mathematics</option><option>Science</option><option>Computer Science</option><option>English</option><option>Social Science</option><option>General</option></select></label>
+            <label>Tags (comma separated)<input id="noteTags" placeholder="algebra, exam"></label>
+          </div>
+          <label>Note<textarea id="noteBody" rows="6" required placeholder="Write in your own words. Tip: lines like “Term: definition” can become flashcards automatically."></textarea></label>
+          <div class="button-row wrap">
+            <button class="button primary" type="submit">Save note</button>
+            <button class="button" id="noteToCards" type="button">Make flashcards from this note</button>
+          </div>
+        </form>
+        <p id="noteStatus" class="status" role="status"></p>
+      </section>
+      <section class="panel" aria-labelledby="note-list-title">
+        <h3 id="note-list-title">Saved notes</h3>
+        <label>Search notes<input id="noteSearch" type="search" placeholder="Search title, text or tag"></label>
+        <div id="notesBox" class="list-box tall">No saved notes yet.</div>
+        <div class="button-row wrap">
+          <button class="button" id="printNotes" type="button">Print revision sheet</button>
+          <button class="button" id="clearNotes" type="button">Clear notes</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="flashcards" aria-labelledby="flashcards-title">
+    <div class="section-heading"><p class="kicker">Flashcards · Spaced repetition</p><h2 id="flashcards-title">Review what you are about to forget</h2></div>
+    <div class="grid two">
+      <section class="panel" aria-labelledby="review-title">
+        <div class="panel-head"><h3 id="review-title">Review due cards</h3><span id="dueBadge" class="badge neutral">0 due</span></div>
+        <div id="flashcardBox" class="flashcard" tabindex="0">No flashcards due. Add cards or check back tomorrow.</div>
+        <div class="button-row wrap">
+          <button class="button primary" id="flipCard" type="button">Show answer</button>
+          <button class="button" id="speakCard" type="button">Listen</button>
+        </div>
+        <div class="rate-row" role="group" aria-label="Rate your recall">
+          <button class="button rate again" data-rate="again" type="button">Again</button>
+          <button class="button rate hard" data-rate="hard" type="button">Hard</button>
+          <button class="button rate good" data-rate="good" type="button">Good</button>
+          <button class="button rate easy" data-rate="easy" type="button">Easy</button>
+        </div>
+        <p class="muted small">Again = forgot · Hard = difficult · Good = remembered · Easy = too easy. StudyLens schedules the next review automatically.</p>
+      </section>
+      <section class="panel" aria-labelledby="add-cards-title">
+        <h3 id="add-cards-title">Add flashcards</h3>
+        <form id="cardForm">
+          <label>Question / term<input id="cardFront" required placeholder="e.g. What is the quadratic formula?"></label>
+          <label>Answer / definition<textarea id="cardBack" rows="3" required placeholder="x = [-b ± √(b² − 4ac)] / 2a"></textarea></label>
+          <label>Subject<select id="cardSubject"><option>Mathematics</option><option>Science</option><option>Computer Science</option><option>English</option><option>Social Science</option><option>General</option></select></label>
+          <button class="button primary wide" type="submit">Add flashcard</button>
+        </form>
+        <label>Paste many cards at once — one per line as “Term: definition” or “Q: … A: …”
+          <textarea id="bulkCards" rows="4" placeholder="Mitochondria: powerhouse of the cell&#10;HTTP: protocol used to transfer web pages"></textarea></label>
+        <div class="button-row wrap">
+          <button class="button" id="bulkAdd" type="button">Add pasted cards</button>
+          <label class="upload small">Import CSV/TSV<input id="importCards" type="file" accept=".csv,.tsv,.txt"></label>
+          <button class="button" id="exportCards" type="button">Export cards (CSV)</button>
+        </div>
+        <p id="cardStatus" class="status" role="status"></p>
+        <div id="deckBox" class="list-box">No cards yet.</div>
+      </section>
+    </div>
+  </section>
+
+  <section id="quiz" aria-labelledby="quiz-title">
+    <div class="section-heading"><p class="kicker">Quiz generator</p><h2 id="quiz-title">Test yourself from your own material</h2></div>
+    <section class="panel" aria-labelledby="quiz-panel-title">
+      <h3 id="quiz-panel-title" class="sr-only">Quiz</h3>
+      <div class="form-grid">
+        <label>Questions<select id="quizCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+        <label>Type<select id="quizType"><option value="mcq">Multiple choice</option><option value="cloze">Fill in the blank</option><option value="tf">True / False</option><option value="typed">Type the answer</option><option value="mixed">Mixed</option></select></label>
+        <label>Subject<select id="quizSubject"><option value="">All subjects</option><option>Mathematics</option><option>Science</option><option>Computer Science</option><option>English</option><option>Social Science</option><option>General</option></select></label>
+      </div>
+      <button class="button primary big" id="startQuiz" type="button">Generate quiz from my flashcards</button>
+      <div id="quizBox" class="quiz-box"><p class="muted">Quizzes are made locally from your flashcards. Wrong answers go to your mistake notebook and return in future quizzes.</p></div>
+    </section>
+  </section>
+
+  <section id="planner" aria-labelledby="planner-title">
+    <div class="section-heading"><p class="kicker">Planner</p><h2 id="planner-title">Plan the work, then work the plan</h2></div>
+    <div class="grid two">
+      <section class="panel" aria-labelledby="tasks-title">
+        <h3 id="tasks-title">Study tasks</h3>
+        <form id="taskForm" class="inline-form">
+          <label>Task<input id="taskText" required placeholder="e.g. Revise algebra chapter 3"></label>
+          <label>Subject<select id="taskSubject"><option>Mathematics</option><option>Science</option><option>Computer Science</option><option>English</option><option>Social Science</option><option>General</option></select></label>
+          <label>Due<input id="taskDue" type="date"></label>
+          <button class="button primary" type="submit">Add task</button>
+        </form>
+        <div id="tasksBox" class="list-box tall">No tasks yet.</div>
+      </section>
+      <section class="panel" aria-labelledby="goals-title">
+        <h3 id="goals-title">Daily goal &amp; templates</h3>
+        <form id="goalForm" class="inline-form">
+          <label>Daily focus goal (minutes)<input id="goalMinutes" type="number" min="5" max="600" step="5" value="60"></label>
+          <button class="button primary" type="submit">Save goal</button>
+        </form>
+        <div id="goalBox" class="list-box"></div>
+        <h4>One-tap study templates</h4>
+        <div class="chips">
+          <button type="button" data-template="lecture">Lecture notes</button>
+          <button type="button" data-template="chapter">Chapter revision</button>
+          <button type="button" data-template="formula">Formula sheet</button>
+          <button type="button" data-template="exam">Exam checklist</button>
+        </div>
+        <p class="muted small">Templates create a ready note you can edit in the Notes section.</p>
+      </section>
+    </div>
+  </section>
+
+  <section id="focus" aria-labelledby="focus-title">
+    <div class="section-heading"><p class="kicker">Focus timer</p><h2 id="focus-title">Deep focus, one round at a time</h2></div>
+    <section class="panel focus-panel" aria-labelledby="timer-title">
+      <h3 id="timer-title" class="sr-only">Timer</h3>
+      <div class="chips" role="group" aria-label="Timer presets">
+        <button type="button" data-preset="15">15 min</button>
+        <button type="button" data-preset="25">25 min Pomodoro</button>
+        <button type="button" data-preset="45">45 min</button>
+        <button type="button" data-preset="60">60 min deep</button>
+        <button type="button" data-preset="5">5 min break</button>
+      </div>
+      <div class="timer" id="timerDisplay" aria-live="off">25:00</div>
+      <label class="timer-subject">Focusing on<select id="focusSubject"><option>Mathematics</option><option>Science</option><option>Computer Science</option><option>English</option><option>Social Science</option><option>General</option></select></label>
+      <div class="button-row center">
+        <button class="button primary big" id="timerStart" type="button">Start</button>
+        <button class="button big" id="timerReset" type="button">Reset</button>
+      </div>
+      <p id="timerStatus" class="status" role="status">Focus minutes are added to your progress and streak.</p>
+    </section>
+  </section>
+
+  <section id="tools" aria-labelledby="tools-title">
+    <div class="section-heading"><p class="kicker">Student tools</p><h2 id="tools-title">Calculators &amp; formula sheet</h2></div>
+    <div class="grid">
+      <section class="panel" aria-labelledby="calc-title">
+        <h3 id="calc-title">Quick calculator</h3>
+        <label>Expression<input id="calcInput" placeholder="e.g. (48/6)+3^2" inputmode="text"></label>
+        <button class="button primary wide" id="calcButton" type="button">Calculate</button>
+        <p id="calcResult" class="status" role="status"></p>
+        <label>Percentage — what is <input id="pctA" type="number" class="inline-num" placeholder="15"> % of <input id="pctB" type="number" class="inline-num" placeholder="240">?</label>
+        <button class="button wide" id="pctButton" type="button">Find percentage</button>
+        <p id="pctResult" class="status" role="status"></p>
+      </section>
+      <section class="panel" aria-labelledby="unit-title">
+        <h3 id="unit-title">Unit converter</h3>
+        <label>Value<input id="unitValue" type="number" placeholder="100"></label>
+        <div class="form-grid">
+          <label>From<select id="unitFrom"></select></label>
+          <label>To<select id="unitTo"></select></label>
+        </div>
+        <button class="button primary wide" id="unitButton" type="button">Convert</button>
+        <p id="unitResult" class="status" role="status"></p>
+        <h4>Marks / CGPA helper</h4>
+        <label>Marks obtained<input id="marksGot" type="number" placeholder="420"></label>
+        <label>Total marks<input id="marksTotal" type="number" placeholder="500"></label>
+        <button class="button wide" id="marksButton" type="button">Calculate percentage &amp; grade</button>
+        <p id="marksResult" class="status" role="status"></p>
+      </section>
+      <section class="panel" aria-labelledby="formula-title">
+        <h3 id="formula-title">Formula sheet</h3>
+        <div class="formula-list">
+          <p><strong>Quadratic:</strong> x = [−b ± √(b²−4ac)] / 2a</p>
+          <p><strong>Speed:</strong> distance ÷ time</p>
+          <p><strong>Simple interest:</strong> P × R × T ÷ 100</p>
+          <p><strong>Area of circle:</strong> πr² · <strong>Circumference:</strong> 2πr</p>
+          <p><strong>Pythagoras:</strong> a² + b² = c²</p>
+          <p><strong>Force:</strong> F = ma · <strong>Density:</strong> mass ÷ volume</p>
+          <p><strong>Percentage:</strong> (value ÷ total) × 100</p>
+          <p><strong>Average:</strong> sum of values ÷ number of values</p>
+        </div>
+        <button class="button" id="formulaToNote" type="button">Save formula sheet as note</button>
+      </section>
+    </div>
+  </section>
+
+  <section id="progress" aria-labelledby="progress-title">
+    <div class="section-heading"><p class="kicker">Progress</p><h2 id="progress-title">See your consistency grow</h2></div>
+    <div class="grid two">
+      <section class="panel" aria-labelledby="activity-title">
+        <h3 id="activity-title">Last 14 days</h3>
+        <div id="heatmap" class="heatmap" aria-label="Study activity for the last 14 days"></div>
+        <div id="subjectBox" class="list-box"></div>
+      </section>
+      <section class="panel" aria-labelledby="achieve-title">
+        <h3 id="achieve-title">Achievements &amp; mistakes</h3>
+        <div id="achieveBox" class="list-box"></div>
+        <h4>Mistake notebook</h4>
+        <div id="mistakeBox" class="list-box">No mistakes recorded. Quiz errors will appear here for review.</div>
+        <button class="button" id="clearMistakes" type="button">Clear mistakes</button>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="history-title">
+      <h3 id="history-title">Study history</h3>
+      <div id="historyBox" class="list-box">No history yet.</div>
+      <button class="button" id="clearHistory" type="button">Clear history</button>
+    </section>
+  </section>
+
+  <section id="data" aria-labelledby="data-title">
+    <div class="section-heading"><p class="kicker">Your data</p><h2 id="data-title">Private by design — export or delete anytime</h2></div>
+    <section class="panel" aria-labelledby="profile-title">
+      <h3 id="profile-title">Student profile (optional, this device only)</h3>
+      <form id="profileForm" class="inline-form">
+        <label>Full name<input id="profileName" autocomplete="name" placeholder="Your name"></label>
+        <label>Email<input id="profileEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Mobile<input id="profileMobile" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></label>
+        <button class="button primary" type="submit">Save profile</button>
+      </form>
+      <p id="profileStatus" class="status" role="status"></p>
+      <div class="button-row wrap">
+        <button class="button" id="backupData" type="button">Download full backup (JSON)</button>
+        <label class="upload small">Restore backup<input id="restoreData" type="file" accept=".json,application/json"></label>
+        <button class="button danger" id="deleteAll" type="button">Delete all my data</button>
+      </div>
+      <p class="muted small">Nothing is uploaded to a server. Clearing browser data removes StudyLens data, so download a backup regularly.</p>
+    </section>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="section-heading"><p class="kicker">Questions</p><h2 id="faq-title">How StudyLens works</h2></div>
+    <details><summary>What is StudyLens?</summary><p>StudyLens is a free all-in-one study website by Nikith Padmanabhuni for practice and homework: camera OCR, step-by-step explanations, spaced-repetition flashcards, quizzes from your own notes, a study planner, exam countdown, focus timer and progress tracking.</p></details>
+    <details><summary>Is it really free? Do I need an account?</summary><p>Yes — completely free, no signup, no ads. Unlike flashcard and homework apps that lock spaced repetition, quizzes and export behind subscriptions, every StudyLens feature is open. Your data stays in your browser.</p></details>
+    <details><summary>Can StudyLens be used during a live exam?</summary><p>No. StudyLens is designed for learning, homework and practice, not for live examinations.</p></details>
+    <details><summary>Does it work offline?</summary><p>After the first visit you can install StudyLens as an app; notes, flashcards, quizzes, planner and timer then work offline. Camera OCR needs internet to load its library.</p></details>
+    <details><summary>Are answers always correct?</summary><p>No learning tool can guarantee every answer. StudyLens shows its method and confidence level so you can verify with a textbook or teacher. Built-in explanations cover common maths and concepts; for other questions it guides your answer structure.</p></details>
+  </section>
+</main>
+
+<footer><a href="https://nikithpadmanabhuni.vercel.app/">made by nikith padmanabhuni · Portfolio</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

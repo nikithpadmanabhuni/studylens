@@ -1,0 +1,9 @@
+# StudyLens
+
+StudyLens is a free all-in-one study website by Nikith Padmanabhuni for practice and homework. Features: camera OCR, step-by-step explanations and hint ladder, spaced-repetition flashcards, quiz generator from your own cards, searchable notes, study planner with exam countdown, focus timer, calculators and formula sheet, streaks and progress analytics, offline PWA. No signup; data stays in the student's browser with export/backup/delete controls.
+
+Important: StudyLens is for learning, homework and practice only. It is not for live examinations and does not guarantee marks or perfect accuracy.
+
+Canonical URL: https://study-lens-nikith.vercel.app/
+Portfolio: https://nikithpadmanabhuni.vercel.app/
+GitHub: https://github.com/nikithpadmanabhuni/studylens
