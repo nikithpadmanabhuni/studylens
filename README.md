@@ -38,3 +38,12 @@ Then open `http://localhost:8000/`. Camera access requires HTTPS or localhost.
 Vanilla HTML/CSS/JavaScript, Tesseract.js OCR via CDN, service worker PWA, deployed on Vercel (free tier).
 
 made by nikith padmanabhuni
+
+
+## New in Dec 2026 upgrade
+
+- Semester packs: one-tap ML / ISS / Cloud Computing / Big Data Analytics flashcards + revision notes (40 cards)
+- Interview practice: 5 daily questions with simple spoken answers, listen-aloud and save-as-flashcards
+- Global search across notes, cards, tasks, history, packs and interview questions
+- Dark / light mode, shareable progress text + downloadable PNG progress card
+- Expanded formula sheet (ML, cloud, security, big data, SQL) and smarter note-to-flashcard parsing

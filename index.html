@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StudyLens by Nikith Padmanabhuni — Free All-in-One Study App for Every Student</title>
-<meta name="description" content="StudyLens is a free all-in-one study website by Nikith Padmanabhuni: scan practice questions with camera OCR, step-by-step explanations, spaced-repetition flashcards, quizzes from your notes, study planner, exam countdown, focus timer and progress tracking. No signup, private, works offline. made by nikith padmanabhuni">
+<meta name="description" content="StudyLens is a free all-in-one study website by Nikith Padmanabhuni: scan practice questions with camera OCR, step-by-step explanations, spaced-repetition flashcards, semester subject packs (ML, ISS, Cloud, Big Data), interview practice, quizzes from your notes, study planner, exam countdown, focus timer and progress tracking. No signup, private, works offline. made by nikith padmanabhuni">
 <meta name="author" content="Nikith Padmanabhuni">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="keywords" content="StudyLens, free study app, flashcards, spaced repetition, quiz generator, study planner, OCR homework helper, focus timer, Nikith Padmanabhuni">
@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Nikith Padmanabhuni","url":"https://nikithpadmanabhuni.vercel.app/","sameAs":["https://www.linkedin.com/in/nikith-padmanabhuni-a3137b312/","https://github.com/nikithpadmanabhuni"]},{"@type":"WebSite","name":"StudyLens","url":"https://study-lens-nikith.vercel.app/","author":{"@type":"Person","name":"Nikith Padmanabhuni"}},{"@type":"WebApplication","name":"StudyLens","applicationCategory":"EducationalApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"featureList":"Camera OCR, step-by-step explanations, spaced-repetition flashcards, quiz generator, notes, study planner, exam countdown, focus timer, calculators, progress analytics, offline PWA"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is StudyLens?","acceptedAnswer":{"@type":"Answer","text":"StudyLens is a free all-in-one study website for practice and homework: camera OCR, step-by-step explanations, spaced-repetition flashcards, quizzes from your own notes, a study planner, exam countdown, focus timer and progress tracking."}},{"@type":"Question","name":"Is StudyLens free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Yes, StudyLens is completely free with no signup. Your notes, flashcards and progress are stored privately in your own browser and can be exported or deleted at any time."}},{"@type":"Question","name":"Can StudyLens be used during a live exam?","acceptedAnswer":{"@type":"Answer","text":"No. StudyLens is designed for learning, homework and practice, not for live examinations."}},{"@type":"Question","name":"Does StudyLens work offline?","acceptedAnswer":{"@type":"Answer","text":"After the first visit, StudyLens can be installed as an app and its notes, flashcards, quizzes, planner and timer work offline. Camera OCR needs an internet connection to load its library."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Nikith Padmanabhuni","url":"https://nikithpadmanabhuni.vercel.app/","sameAs":["https://www.linkedin.com/in/nikith-padmanabhuni-a3137b312/","https://github.com/nikithpadmanabhuni"]},{"@type":"WebSite","name":"StudyLens","url":"https://study-lens-nikith.vercel.app/","author":{"@type":"Person","name":"Nikith Padmanabhuni"}},{"@type":"WebApplication","name":"StudyLens","applicationCategory":"EducationalApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"featureList":"Camera OCR, step-by-step explanations, spaced-repetition flashcards, semester subject packs for Machine Learning, Information Security, Cloud Computing and Big Data Analytics, daily interview practice, quiz generator, notes, global search, study planner, exam countdown, focus timer, calculators, progress analytics, dark mode, offline PWA"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is StudyLens?","acceptedAnswer":{"@type":"Answer","text":"StudyLens is a free all-in-one study website for practice and homework: camera OCR, step-by-step explanations, spaced-repetition flashcards, quizzes from your own notes, a study planner, exam countdown, focus timer and progress tracking."}},{"@type":"Question","name":"Is StudyLens free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Yes, StudyLens is completely free with no signup. Your notes, flashcards and progress are stored privately in your own browser and can be exported or deleted at any time."}},{"@type":"Question","name":"Can StudyLens be used during a live exam?","acceptedAnswer":{"@type":"Answer","text":"No. StudyLens is designed for learning, homework and practice, not for live examinations."}},{"@type":"Question","name":"Does StudyLens work offline?","acceptedAnswer":{"@type":"Answer","text":"After the first visit, StudyLens can be installed as an app and its notes, flashcards, quizzes, planner and timer work offline. Camera OCR needs an internet connection to load its library."}}]}]}
 </script>
 </head>
 <body>
@@ -29,9 +29,9 @@
 <header class="topbar">
   <a class="brand" href="#top" aria-label="StudyLens home"><span class="lens" aria-hidden="true"></span><span>StudyLens</span></a>
   <nav aria-label="Main navigation">
-    <a href="#dashboard">Dashboard</a><a href="#workspace">Solve</a><a href="#notes">Notes</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#planner">Planner</a><a href="#focus">Focus</a><a href="#tools">Tools</a><a href="#progress">Progress</a>
+    <a href="#dashboard">Dashboard</a><a href="#packs">Semester packs</a><a href="#interview">Interview</a><a href="#workspace">Solve</a><a href="#notes">Notes</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#planner">Planner</a><a href="#focus">Focus</a><a href="#tools">Tools</a><a href="#progress">Progress</a>
   </nav>
-  <div class="creator">Nikith Padmanabhuni</div>
+  <button class="mini-btn theme-btn" id="themeToggle" type="button" aria-pressed="false">Dark mode</button><div class="creator">Nikith Padmanabhuni</div>
 </header>
 
 <main id="top">
@@ -39,7 +39,7 @@
     <div class="hero-copy">
       <p class="kicker">Free · No signup · Private · Works offline</p>
       <h1 id="page-title">One study app for every student.</h1>
-      <p class="definition">StudyLens turns your own practice material into a complete revision system: scan questions with the camera, understand them step by step, save notes, revise with spaced-repetition flashcards, test yourself with auto-made quizzes, plan to your exam date and focus with a timer — all free, with your data kept only on your device.</p>
+      <p class="definition">StudyLens turns your own practice material into a complete revision system: scan questions with the camera, understand them step by step, save notes, revise with spaced-repetition flashcards, test yourself with auto-made quizzes, plan to your exam date, practise interviews and focus with a timer — all free, with your data kept only on your device.</p>
       <div class="hero-actions">
         <a class="button primary" href="#workspace">Start studying</a>
         <button class="button ghost" id="demoQuestion" type="button">Try a sample</button>
@@ -65,6 +65,11 @@
       <article><strong id="statCards">0</strong><span>flashcards</span></article>
       <article><strong id="statFocus">0m</strong><span>focus time</span></article>
     </div>
+    <section class="panel search-panel" aria-labelledby="search-title">
+      <h3 id="search-title">Search everything</h3>
+      <label>Find in notes, flashcards, tasks and history<input id="globalSearch" type="search" placeholder="e.g. HTTP, regression, CIA triad" autocomplete="off"></label>
+      <div id="globalResults" class="list-box" aria-live="polite"><div class="item">Type to search your own study material instantly.</div></div>
+    </section>
     <div class="grid two">
       <section class="panel" aria-labelledby="today-title">
         <h3 id="today-title">Today's plan</h3>
@@ -86,6 +91,25 @@
         <p class="muted small">StudyLens spreads your topics and due cards across the days left.</p>
       </section>
     </div>
+  </section>
+
+  <section id="packs" aria-labelledby="packs-title">
+    <div class="section-heading"><p class="kicker">Semester packs · New</p><h2 id="packs-title">Ready packs: ML, ISS, Cloud &amp; Big Data</h2></div>
+    <p class="definition">One tap adds 10 exam-ready flashcards and a revision note for each subject to your own deck. Then quiz yourself from them and review with spaced repetition. Practice and homework only.</p>
+    <div class="grid two" id="packGrid"></div>
+    <p id="packStatus" class="status" role="status"></p>
+    <div class="button-row wrap"><button class="button primary" id="addAllPacks" type="button">Add all 4 packs (40 cards)</button><a class="button" href="#quiz">Quiz from my cards</a><button class="button" id="printPacks" type="button">Print revision notes</button></div>
+  </section>
+
+  <section id="interview" aria-labelledby="interview-title">
+    <div class="section-heading"><p class="kicker">Interview practice · New</p><h2 id="interview-title">5 interview questions every day</h2></div>
+    <section class="panel" aria-labelledby="interview-panel-title">
+      <div class="panel-head"><h3 id="interview-panel-title">Today's 5 — say answers aloud</h3><span id="interviewBadge" class="badge neutral">0 practised</span></div>
+      <p class="muted">Read the question, speak your answer aloud for 30 seconds, then show the simple answer and listen. Questions rotate daily across web, React, Flutter, Firebase, REST, SQL, Git, Java and security.</p>
+      <div id="interviewBox" class="list-box"></div>
+      <div class="button-row wrap"><button class="button" id="interviewShuffle" type="button">Give me 5 more</button><button class="button" id="interviewListen" type="button">Listen to all answers</button><button class="button" id="interviewToCards" type="button">Save today's 5 as flashcards</button></div>
+      <p id="interviewStatus" class="status" role="status"></p>
+    </section>
   </section>
 
   <section id="workspace" aria-labelledby="workspace-title">
@@ -225,7 +249,7 @@
       <div class="form-grid">
         <label>Questions<select id="quizCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
         <label>Type<select id="quizType"><option value="mcq">Multiple choice</option><option value="cloze">Fill in the blank</option><option value="tf">True / False</option><option value="typed">Type the answer</option><option value="mixed">Mixed</option></select></label>
-        <label>Subject<select id="quizSubject"><option value="">All subjects</option><option>Mathematics</option><option>Science</option><option>Computer Science</option><option>English</option><option>Social Science</option><option>General</option></select></label>
+        <label>Subject<select id="quizSubject"><option value="">All subjects</option><option>Mathematics</option><option>Science</option><option>Computer Science</option><option>English</option><option>Social Science</option><option>General</option><option>Machine Learning</option><option>ISS</option><option>Cloud Computing</option><option>Big Data Analytics</option><option>Interview</option></select></label>
       </div>
       <button class="button primary big" id="startQuiz" type="button">Generate quiz from my flashcards</button>
       <div id="quizBox" class="quiz-box"><p class="muted">Quizzes are made locally from your flashcards. Wrong answers go to your mistake notebook and return in future quizzes.</p></div>
@@ -324,6 +348,13 @@
           <p><strong>Percentage:</strong> (value ÷ total) × 100</p>
           <p><strong>Average:</strong> sum of values ÷ number of values</p>
         </div>
+        <p><strong>ML accuracy:</strong> correct predictions ÷ total predictions</p>
+          <p><strong>Precision / Recall:</strong> TP÷(TP+FP) · TP÷(TP+FN)</p>
+          <p><strong>Cloud:</strong> IaaS = infrastructure · PaaS = platform · SaaS = software</p>
+          <p><strong>CIA triad:</strong> Confidentiality + Integrity + Availability</p>
+          <p><strong>Big Data 5 Vs:</strong> Volume, Velocity, Variety, Veracity, Value</p>
+          <p><strong>SQL:</strong> SELECT … FROM … WHERE … GROUP BY … HAVING …</p>
+        </div>
         <button class="button" id="formulaToNote" type="button">Save formula sheet as note</button>
       </section>
     </div>
@@ -349,6 +380,8 @@
       <h3 id="history-title">Study history</h3>
       <div id="historyBox" class="list-box">No history yet.</div>
       <button class="button" id="clearHistory" type="button">Clear history</button>
+      <div class="button-row wrap"><button class="button primary" id="shareProgress" type="button">Share my progress</button><button class="button" id="downloadProgressCard" type="button">Download progress card (PNG)</button></div>
+      <p id="shareStatus" class="status" role="status"></p>
     </section>
   </section>
 
@@ -378,6 +411,7 @@
     <details><summary>Is it really free? Do I need an account?</summary><p>Yes — completely free, no signup, no ads. Unlike flashcard and homework apps that lock spaced repetition, quizzes and export behind subscriptions, every StudyLens feature is open. Your data stays in your browser.</p></details>
     <details><summary>Can StudyLens be used during a live exam?</summary><p>No. StudyLens is designed for learning, homework and practice, not for live examinations.</p></details>
     <details><summary>Does it work offline?</summary><p>After the first visit you can install StudyLens as an app; notes, flashcards, quizzes, planner and timer then work offline. Camera OCR needs internet to load its library.</p></details>
+    <details><summary>What are semester packs and interview practice?</summary><p>Semester packs add ready flashcards and revision notes for Machine Learning, ISS, Cloud Computing and Big Data Analytics. Interview practice gives 5 simple questions with spoken answers every day. Both are free and work offline after the first visit.</p></details>
     <details><summary>Are answers always correct?</summary><p>No learning tool can guarantee every answer. StudyLens shows its method and confidence level so you can verify with a textbook or teacher. Built-in explanations cover common maths and concepts; for other questions it guides your answer structure.</p></details>
   </section>
 </main>

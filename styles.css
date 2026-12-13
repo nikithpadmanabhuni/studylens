@@ -114,3 +114,22 @@ footer a:hover{text-decoration:underline}
 @media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scan-line{animation:none}.button{transition:none}}
 @media print{body{background:#fff}.topbar,.hero,.stats,footer,#dashboard,#workspace,#flashcards,#quiz,#planner,#focus,#tools,#progress,#data,#faq,.button,.chips{display:none!important}.panel{box-shadow:none;border:1px solid #999}.list-box.tall{max-height:none;overflow:visible}}
+
+/* v3 upgrade */
+.search-panel{margin:14px 0}
+.theme-btn{white-space:nowrap}
+#globalResults a.item{text-decoration:none;color:var(--ink);display:block}
+html[data-theme="dark"]{--ink:#e8f0fa;--ink2:#c9d8ea;--paper:#0b1626;--card:#13233c;--muted:#a9bdd4;--line:#2a4062}
+html[data-theme="dark"] body{background-image:linear-gradient(#16283f 1px,transparent 1px),linear-gradient(90deg,#16283f 1px,transparent 1px)}
+html[data-theme="dark"] .definition{color:#c9d8ea}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f1e33;color:#e8f0fa;border-color:#35507a}
+html[data-theme="dark"] .button{background:#13233c;color:#e8f0fa;border-color:#7ea6d8}
+html[data-theme="dark"] .button.primary{background:#ffb454;color:#10243e;border-color:#ffb454}
+html[data-theme="dark"] .answer-box,html[data-theme="dark"] .list-box .item,html[data-theme="dark"] .quiz-q,html[data-theme="dark"] .formula-list p{background:#0f1e33;border-color:#2a4062;color:#e8f0fa}
+html[data-theme="dark"] .badge.neutral{background:#1b3a63;color:#dbe7f5}
+html[data-theme="dark"] .mini-btn{background:#13233c;color:#e8f0fa;border-color:#7ea6d8}
+html[data-theme="dark"] .quiz-q .options button{background:#13233c;color:#e8f0fa}
+html[data-theme="dark"] footer a{color:#e8f0fa}
+html[data-theme="dark"] .stats article,html[data-theme="dark"] .panel,html[data-theme="dark"] .faq details{border-color:#35507a}
+@media(max-width:700px){.topbar{gap:8px;padding:10px 12px}.brand{font-size:1rem}}
+@media print{#packs,#interview,.search-panel,#themeToggle{display:none!important}}

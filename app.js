@@ -10,7 +10,7 @@ const DAY = 86400000;
 const KEY = 'studylens.v2';
 const blank = () => ({ profile:null, notes:[], cards:[], history:[], tasks:[], mistakes:[],
   exam:null, goalMinutes:60, progress:{ solved:0, focusSeconds:0, quizzes:0, quizCorrect:0, quizTotal:0 },
-  activity:{}, subjectFocus:{}, seeded:false });
+  activity:{}, subjectFocus:{}, seeded:false, theme:'light', packsAdded:[], interviewPractised:{}, interviewTotal:0 });
 let S = blank();
 try { const raw = JSON.parse(localStorage.getItem(KEY)); if (raw && typeof raw === 'object') S = Object.assign(blank(), raw); } catch {}
 /* migrate v1 data */
@@ -316,7 +316,7 @@ function parseCardsFromText(text, subject) {
   const out = [];
   for (const line of String(text).split(/\n+/)) {
     const l = line.trim(); if (l.length < 4) continue;
-    let m = l.match(/^Q[:.)]\s*(.+?)\s+A[:.)]\s*(.+)$/i) || l.match(/^(.{2,80}?)\s*[:\-–]\s+(.{2,})$/);
+    let m = l.match(/^Q[:.)]\s*(.+?)\s+A[:.)]\s*(.+)$/i) || l.match(/^\*\*(.+?)\*\*\s*[:\-–=]\s*(.+)$/) || l.match(/^#{1,3}\s+(.+?)\s*[:\-–]\s*(.+)$/) || l.match(/^(.{2,80}?)\s*[:\-–=]\s+(.{2,})$/);
     if (m) out.push(newCard(m[1], m[2], subject));
   }
   return out;
@@ -597,7 +597,7 @@ function renderProgress() {
     ['Card collector (20 cards)', S.cards.length >= 20], ['Quiz taker', S.progress.quizzes >= 1],
     ['Sharp mind (80% quiz score)', S.progress.quizTotal >= 10 && S.progress.quizCorrect/S.progress.quizTotal >= .8],
     ['3-day streak', streak() >= 3], ['7-day streak', streak() >= 7],
-    ['1 hour of focus', S.progress.focusSeconds >= 3600], ['Note maker (5 notes)', S.notes.length >= 5]
+    ['1 hour of focus', S.progress.focusSeconds >= 3600], ['Note maker (5 notes)', S.notes.length >= 5], ['Semester pack starter', (S.packsAdded||[]).length >= 1], ['All 4 semester packs', (S.packsAdded||[]).length >= 4], ['Interview practice (5 answers)', (S.interviewTotal||0) >= 5], ['Interview pro (25 answers)', (S.interviewTotal||0) >= 25]
   ];
   $('achieveBox').innerHTML = badges.map(([name, got]) =>
     `<div class="item">${got ? '★' : '☆'} ${esc(name)}<small>${got ? 'Unlocked' : 'Locked'}</small></div>`).join('');
@@ -651,7 +651,215 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 $('installApp').onclick = async () => { if (installPrompt) { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; $('installApp').hidden = true; } };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-function renderAll() { renderStats(); renderToday(); renderNotes(); renderCards(); renderTasks(); renderHistory(); renderProgress(); loadProfile(); renderTimer(); }
+
+/* ---------- v3 upgrade: semester packs, interview, search, theme, share ---------- */
+S.packsAdded = Array.isArray(S.packsAdded) ? S.packsAdded : [];
+S.interviewPractised = S.interviewPractised && typeof S.interviewPractised === 'object' ? S.interviewPractised : {};
+S.interviewTotal = Number(S.interviewTotal) || 0;
+const PACKS = {
+ 'Machine Learning': { icon:'ML', desc:'Types, regression, classification, overfitting and evaluation.', cards:[
+  ['What is machine learning?','Machine learning lets computers learn patterns from data and make predictions without explicit rules for every case.'],
+  ['Supervised vs unsupervised learning?','Supervised learning uses labelled data (input + correct output). Unsupervised learning finds patterns in unlabelled data, like clustering.'],
+  ['Regression vs classification?','Regression predicts a continuous number (price, marks). Classification predicts a category (spam / not spam).'],
+  ['What is overfitting?','Overfitting is when a model memorises training data and performs poorly on new data. Fix with more data, simpler models, regularisation and cross-validation.'],
+  ['Train / test split — why?','Training data teaches the model; separate test data checks how well it generalises to unseen examples.'],
+  ['What is a confusion matrix?','A table of true/false positives and negatives used to evaluate classification: TP, FP, TN, FN.'],
+  ['Precision vs recall?','Precision = TP/(TP+FP): of predicted positives, how many were right. Recall = TP/(TP+FN): of real positives, how many were found.'],
+  ['What is clustering?','Grouping similar data points together without labels, e.g. K-Means groups customers by behaviour.'],
+  ['Decision tree — basic idea?','A decision tree asks yes/no questions on features, splitting data until leaves give a prediction. Easy to explain, can overfit.'],
+  ['What is cross-validation?','Splitting data into k folds, training on k-1 and testing on the remaining fold in rotation, to get a reliable performance estimate.']]},
+ 'ISS': { icon:'ISS', desc:'CIA triad, threats, cryptography, authentication and web security.', cards:[
+  ['What is the CIA triad?','Confidentiality (only authorised access), Integrity (data unchanged), Availability (systems accessible when needed).'],
+  ['Authentication vs authorisation?','Authentication proves who you are (login). Authorisation decides what you are allowed to do (permissions).'],
+  ['What is phishing?','A fake message or website that tricks users into revealing passwords or money details. Check sender, URL and urgency.'],
+  ['Symmetric vs asymmetric encryption?','Symmetric uses one shared key (fast, e.g. AES). Asymmetric uses public + private keys (e.g. RSA), good for key exchange and signatures.'],
+  ['Hashing vs encryption?','Hashing is one-way (password storage, integrity). Encryption is reversible with a key (confidentiality).'],
+  ['What is SQL injection?','Attacker inserts SQL through input fields to read or change the database. Prevent with parameterised queries.'],
+  ['What is XSS?','Cross-site scripting: attacker injects JavaScript into a page viewed by others. Prevent by escaping output and using CSP.'],
+  ['What does HTTPS give you?','TLS encryption, server authentication via certificate, and integrity — data cannot be read or changed in transit.'],
+  ['What is a firewall?','A security barrier that filters network traffic by rules, allowing trusted traffic and blocking the rest.'],
+  ['Why use MFA / 2FA?','Multi-factor authentication needs two proofs (password + OTP/app), so a stolen password alone is not enough.']]},
+ 'Cloud Computing': { icon:'Cloud', desc:'IaaS/PaaS/SaaS, deployment models, virtualisation and scaling.', cards:[
+  ['What is cloud computing?','Delivering computing services — servers, storage, databases, software — over the internet, on demand and pay-as-you-go.'],
+  ['IaaS vs PaaS vs SaaS?','IaaS rents infrastructure (VMs). PaaS gives a platform to deploy apps. SaaS is ready software used in the browser, like Gmail.'],
+  ['Public vs private vs hybrid cloud?','Public cloud is shared (AWS, Azure). Private cloud is for one organisation. Hybrid combines both.'],
+  ['What is virtualisation?','Running multiple virtual machines on one physical server using a hypervisor, sharing CPU, memory and storage.'],
+  ['Scaling up vs scaling out?','Scale up = bigger machine (vertical). Scale out = more machines (horizontal), better for large traffic.'],
+  ['What is elasticity?','Automatically adding resources when demand rises and removing them when it falls, so you pay only for what you use.'],
+  ['What is a load balancer?','It distributes incoming traffic across multiple servers so no single server is overloaded.'],
+  ['Object storage vs block storage?','Object storage stores files as objects with metadata (S3). Block storage is disk-like volumes attached to VMs.'],
+  ['What is serverless?','You deploy functions; the cloud runs and scales them per request (e.g. AWS Lambda). No server management.'],
+  ['Shared responsibility model?','Cloud provider secures the infrastructure; the customer secures their data, access and configuration.']]},
+ 'Big Data Analytics': { icon:'BDA', desc:'5 Vs, Hadoop, Spark, MapReduce and the analytics lifecycle.', cards:[
+  ['What are the 5 Vs of Big Data?','Volume (size), Velocity (speed), Variety (types), Veracity (trust/quality), Value (useful insight).'],
+  ['What is Hadoop?','An open-source framework for storing and processing huge data across clusters: HDFS for storage, MapReduce/YARN for processing.'],
+  ['What is HDFS?','Hadoop Distributed File System: splits files into blocks, replicates them across nodes for fault tolerance.'],
+  ['MapReduce in simple words?','Map processes data in parallel into key-value pairs; Reduce combines them into the final result, e.g. word count.'],
+  ['Hadoop vs Spark?','Spark processes data in memory, so it is much faster for iterative work; Hadoop MapReduce writes to disk between steps.'],
+  ['Structured vs unstructured data?','Structured fits tables (SQL). Unstructured is text, images, video. Semi-structured is JSON/XML.'],
+  ['What is data cleaning?','Fixing missing values, duplicates, wrong formats and outliers before analysis, so results are trustworthy.'],
+  ['Batch vs stream processing?','Batch processes stored data in chunks (daily reports). Stream processes data live as it arrives (fraud alerts).'],
+  ['What is NoSQL?','Databases for flexible, large-scale data: document (MongoDB), key-value, column-family and graph stores.'],
+  ['Big Data analytics lifecycle?','Discovery, data preparation, model planning, model building, communicate results, operationalise.']]}
+};
+function renderPacks() {
+  $('packGrid').innerHTML = Object.entries(PACKS).map(([name, pack]) => {
+    const added = S.packsAdded.includes(name);
+    return `<section class="panel" aria-label="${esc(name)} pack"><div class="panel-head"><h3>${esc(name)}</h3><span class="badge ${added ? '' : 'neutral'}">${added ? 'Added' : '10 cards'}</span></div>
+      <p class="muted">${esc(pack.desc)}</p>
+      <div class="button-row wrap"><button class="button ${added ? '' : 'primary'}" data-pack="${esc(name)}" type="button">${added ? 'Add again (no duplicates)' : 'Add pack'}</button>
+      <button class="button" data-pack-listen="${esc(name)}" type="button">Listen</button></div></section>`;
+  }).join('');
+  $('packGrid').querySelectorAll('[data-pack]').forEach(b => b.onclick = () => addPack(b.dataset.pack));
+  $('packGrid').querySelectorAll('[data-pack-listen]').forEach(b => b.onclick = () => {
+    const pack = PACKS[b.dataset.packListen];
+    speak(b.dataset.packListen + '. ' + pack.cards.map(c => c[0] + ' ' + c[1]).join(' '));
+  });
+}
+function addPack(name) {
+  const pack = PACKS[name]; if (!pack) return 0;
+  const have = new Set(S.cards.map(c => c.front.toLowerCase()));
+  const fresh = pack.cards.filter(c => !have.has(c[0].toLowerCase())).map(c => newCard(c[0], c[1], name));
+  S.cards.unshift(...fresh);
+  if (!S.notes.some(n => n.title === name + ' revision pack')) {
+    S.notes.unshift({ id:uid(), title:name + ' revision pack', subject:name, tags:['semester','revision'],
+      body:pack.cards.map(c => c[0] + ': ' + c[1]).join('\n'), at:new Date().toISOString() });
+  }
+  if (!S.packsAdded.includes(name)) S.packsAdded.push(name);
+  save(); touch(); renderPacks(); renderCards(); renderNotes(); renderStats(); renderToday(); renderProgress();
+  $('packStatus').textContent = fresh.length ? `${name}: added ${fresh.length} flashcards + revision note. Quiz subject: ${name}.` : `${name} pack already in your deck — no duplicates added.`;
+  return fresh.length;
+}
+$('addAllPacks').onclick = () => { let n = 0; Object.keys(PACKS).forEach(k => { n += addPack(k); });
+  $('packStatus').textContent = `All 4 semester packs ready. ${n} new flashcards added. Now take a quiz or review due cards.`; };
+$('printPacks').onclick = () => { $('noteSearch').value = 'revision pack'; renderNotes(); window.print(); };
+
+const INTERVIEW = [
+ ['What is HTTP?','HTTP is the protocol browsers and servers use to exchange web pages and data. The client sends a request, the server sends a response with a status code like 200 or 404.'],
+ ['What is a REST API?','A REST API lets apps communicate over HTTP using resources and methods: GET to read, POST to create, PUT/PATCH to update, DELETE to remove.'],
+ ['What is JSX?','JSX is a syntax extension in React that lets you write HTML-like code inside JavaScript. It compiles to JavaScript function calls.'],
+ ['HTML vs CSS vs JavaScript?','HTML gives structure, CSS gives style and layout, JavaScript gives behaviour and interactivity.'],
+ ['What is state in React?','State is data inside a component that can change over time. When state changes, React re-renders the UI to match.'],
+ ['Props vs state?','Props are passed from a parent and are read-only. State is owned by the component and can be updated with its setter.'],
+ ['What is Flutter?','Flutter is Google UI toolkit to build Android, iOS and web apps from one Dart codebase with fast, native-looking widgets.'],
+ ['Stateless vs Stateful widget?','Stateless widgets never change after build. Stateful widgets hold mutable state and rebuild when setState is called.'],
+ ['What is Firebase?','Firebase is Google backend platform: authentication, Firestore database, hosting and storage, so apps need no custom server to start.'],
+ ['SQL vs NoSQL?','SQL stores structured tables with relations and strict schema. NoSQL stores flexible documents or key-values and scales horizontally easily.'],
+ ['What is a primary key?','A primary key uniquely identifies each row in a table. It cannot be null or duplicate.'],
+ ['GET vs POST?','GET reads data and shows parameters in the URL. POST sends data in the request body, usually to create or submit.'],
+ ['What is Git?','Git is version control: it tracks code changes, branches for features, and merges work safely. GitHub hosts repositories online.'],
+ ['What are the four pillars of OOP?','Encapsulation, Abstraction, Inheritance and Polymorphism.'],
+ ['Class vs object?','A class is a blueprint. An object is a real instance created from that class with its own data.'],
+ ['Array vs linked list?','Arrays give fast index access but fixed size and costly middle inserts. Linked lists grow dynamically but access is sequential.'],
+ ['Stack vs queue?','Stack is LIFO — last in, first out. Queue is FIFO — first in, first out.'],
+ ['What is an API key and how do you protect it?','An API key identifies your app to a service. Keep secret keys on the server, never in frontend code or public GitHub repos.'],
+ ['How do you secure a website?','HTTPS, strong passwords with hashing, input validation, parameterised queries, security headers, 2FA and regular updates.'],
+ ['What is responsive design?','Design that adapts to phone, tablet and desktop using flexible layouts and media queries, with no horizontal scrolling.'],
+ ['What is SEO?','SEO helps search engines crawl, understand and rank pages: good content, titles, meta descriptions, sitemap and fast mobile pages.'],
+ ['Tell me about yourself.','I am Nikith Padmanabhuni, B.Tech CSE student at PACE Ongole, graduating 2027. I build websites and Flutter apps with AI, with 9 live websites and 12 certifications including IIT Bombay.'],
+ ['Tell me about your best project.','StudyLens is my free all-in-one study app: camera OCR, flashcards with spaced repetition, quizzes, planner and focus timer, working offline as a PWA.'],
+ ['Why should we hire you?','I ship complete working products, learn fast, and I am available evenings and weekends with college. My live websites prove my work.'],
+ ['What is async / await?','Async-await writes asynchronous code in a clean, sequential style. Await pauses that function until a promise resolves, without blocking the page.'],
+ ['localStorage vs database?','localStorage stores small data in the browser on one device. A database stores shared, structured data on a server for all users.'],
+ ['What is a component?','A component is a reusable piece of UI with its own logic and styling, like a button, card or navbar.'],
+ ['How does login work in your apps?','User signs up, password is hashed or handled by Firebase Auth, a session token is issued, and protected pages check that token.'],
+ ['What is debugging?','Finding and fixing errors step by step: reproduce, read the error, check inputs, isolate the code, fix, then re-test.'],
+ ['What is cloud hosting?','Deploying a website on cloud servers like Vercel or Firebase so anyone can open it from a public URL, with scaling handled for you.']
+];
+let interviewSet = [], interviewOffset = 0;
+function dailyInterview() {
+  const day = Math.floor(Date.now() / DAY);
+  const start = ((day * 5 + interviewOffset) % INTERVIEW.length + INTERVIEW.length) % INTERVIEW.length;
+  interviewSet = Array.from({ length:5 }, (_, i) => INTERVIEW[(start + i) % INTERVIEW.length]);
+  const done = S.interviewPractised[todayKey()] || [];
+  $('interviewBadge').textContent = `${done.length} / 5 practised today`;
+  $('interviewBox').innerHTML = interviewSet.map(([q, a], i) => {
+    const practised = done.includes(q);
+    return `<div class="item"><strong>Q${i+1}. ${esc(q)}</strong>
+      <div class="answer-slot" hidden><small>Simple answer</small>${esc(a)}</div>
+      <span class="row-actions"><button class="mini-btn" data-int-show="${i}" type="button">Show answer</button>
+      <button class="mini-btn" data-int-listen="${i}" type="button">Listen</button>
+      <button class="mini-btn" data-int-done="${i}" type="button">${practised ? 'Practised ✓' : 'I practised aloud'}</button></span></div>`;
+  }).join('');
+  $('interviewBox').querySelectorAll('[data-int-show]').forEach(b => b.onclick = () => {
+    const slot = b.closest('.item').querySelector('.answer-slot');
+    slot.hidden = !slot.hidden; b.textContent = slot.hidden ? 'Show answer' : 'Hide answer';
+  });
+  $('interviewBox').querySelectorAll('[data-int-listen]').forEach(b => b.onclick = () => {
+    const [q, a] = interviewSet[Number(b.dataset.intListen)]; speak(q + ' ' + a);
+  });
+  $('interviewBox').querySelectorAll('[data-int-done]').forEach(b => b.onclick = () => {
+    const q = interviewSet[Number(b.dataset.intDone)][0];
+    const list = S.interviewPractised[todayKey()] || (S.interviewPractised[todayKey()] = []);
+    if (!list.includes(q)) { list.push(q); S.interviewTotal++; save(); touch(); renderProgress(); }
+    dailyInterview();
+    $('interviewStatus').textContent = list.length >= 5 ? 'All 5 done today. Great consistency, Sir!' : `${list.length} of 5 practised. Keep speaking aloud.`;
+  });
+}
+$('interviewShuffle').onclick = () => { interviewOffset += 5; dailyInterview(); $('interviewStatus').textContent = 'New 5 questions ready.'; };
+$('interviewListen').onclick = () => speak(interviewSet.map(([q,a]) => q + ' ' + a).join(' '));
+$('interviewToCards').onclick = () => {
+  const have = new Set(S.cards.map(c => c.front.toLowerCase()));
+  const fresh = interviewSet.filter(([q]) => !have.has(q.toLowerCase())).map(([q,a]) => newCard(q, a, 'Interview'));
+  S.cards.unshift(...fresh); save(); touch(); renderCards(); renderStats(); renderToday();
+  $('interviewStatus').textContent = fresh.length ? `Saved ${fresh.length} interview flashcards.` : 'These 5 are already in your flashcards.';
+};
+
+/* global search */
+$('globalSearch').addEventListener('input', () => {
+  const q = $('globalSearch').value.trim().toLowerCase();
+  if (q.length < 2) { $('globalResults').innerHTML = '<div class="item">Type at least 2 letters to search notes, cards, tasks and history.</div>'; return; }
+  const hits = [];
+  S.notes.forEach(n => { if ((n.title+' '+n.body).toLowerCase().includes(q)) hits.push(['Note', n.title, '#notes']); });
+  S.cards.forEach(c => { if ((c.front+' '+c.back).toLowerCase().includes(q)) hits.push(['Flashcard · '+c.subject, c.front, '#flashcards']); });
+  S.tasks.forEach(t => { if (t.text.toLowerCase().includes(q)) hits.push(['Task', t.text, '#planner']); });
+  S.history.forEach(hx => { if ((hx.question||'').toLowerCase().includes(q)) hits.push(['History', hx.question, '#workspace']); });
+  Object.entries(PACKS).forEach(([name, pack]) => pack.cards.forEach(c => {
+    if ((c[0]+' '+c[1]).toLowerCase().includes(q)) hits.push(['Pack · '+name, c[0], '#packs']); }));
+  INTERVIEW.forEach(([qq]) => { if (qq.toLowerCase().includes(q)) hits.push(['Interview', qq, '#interview']); });
+  $('globalResults').innerHTML = hits.length
+    ? hits.slice(0,12).map(([kind, text, href]) => `<a class="item" href="${href}"><strong>${esc(kind)}</strong><small>${esc(String(text).slice(0,120))}</small></a>`).join('')
+    : '<div class="item">No matches in your material yet. Try another word, or add a semester pack.</div>';
+});
+
+/* theme */
+function applyTheme() {
+  const dark = S.theme === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('themeToggle').textContent = dark ? 'Light mode' : 'Dark mode';
+  $('themeToggle').setAttribute('aria-pressed', String(dark));
+}
+$('themeToggle').onclick = () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme(); };
+
+/* share progress */
+function progressText() {
+  return `My StudyLens progress: ${streak()} day streak, ${S.cards.length} flashcards, ${S.notes.length} notes, ${Math.floor(S.progress.focusSeconds/60)} focus minutes, ${S.progress.quizzes} quizzes. Free study app by Nikith Padmanabhuni: https://study-lens-nikith.vercel.app/`;
+}
+$('shareProgress').onclick = async () => {
+  const text = progressText();
+  try {
+    if (navigator.share) { await navigator.share({ title:'My StudyLens progress', text }); $('shareStatus').textContent = 'Shared.'; }
+    else { await navigator.clipboard.writeText(text); $('shareStatus').textContent = 'Progress copied — paste it anywhere to share.'; }
+  } catch { $('shareStatus').textContent = 'Sharing cancelled.'; }
+};
+$('downloadProgressCard').onclick = () => {
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1080;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#10243e'; x.fillRect(0,0,1080,1080);
+  x.fillStyle = '#ffb454'; x.fillRect(0,980,1080,100);
+  x.fillStyle = '#ffffff'; x.font = 'bold 72px system-ui'; x.fillText('StudyLens', 70, 150);
+  x.font = '40px system-ui'; x.fillStyle = '#2dd4bf'; x.fillText('My study progress', 70, 220);
+  x.fillStyle = '#ffffff'; x.font = 'bold 54px system-ui';
+  const rows = [[streak()+' day','streak'],[S.cards.length+'','flashcards'],[S.notes.length+'','notes'],
+    [Math.floor(S.progress.focusSeconds/60)+' min','focus time'],[S.progress.quizzes+'','quizzes done'],[(S.interviewTotal||0)+'','interview answers']];
+  rows.forEach((r,i) => { const y = 340 + i*105; x.fillText(r[0], 70, y); x.font = '40px system-ui'; x.fillStyle = '#c9d8ea'; x.fillText(r[1], 430, y); x.font = 'bold 54px system-ui'; x.fillStyle = '#ffffff'; });
+  x.fillStyle = '#10243e'; x.font = 'bold 38px system-ui'; x.fillText('made by nikith padmanabhuni', 70, 1045);
+  cv.toBlob(b => { const url = URL.createObjectURL(b); const a = document.createElement('a');
+    a.href = url; a.download = 'studylens-progress.png'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000); });
+  $('shareStatus').textContent = 'Progress card downloaded.';
+};
+
+function renderAll() { renderStats(); renderToday(); renderNotes(); renderCards(); renderTasks(); renderHistory(); renderProgress(); loadProfile(); renderTimer(); renderPacks(); dailyInterview(); applyTheme(); }
 window.addEventListener('beforeunload', () => { stopCamera(false); bankFocus(); });
 renderAll();
 })();
