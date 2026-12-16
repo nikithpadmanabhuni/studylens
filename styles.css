@@ -1,4 +1,4 @@
-:root{--ink:#10243e;--ink2:#1b3a63;--paper:#f7f3e8;--card:#fffdf7;--teal:#0f766e;--mint:#2dd4bf;--amber:#ffb454;--coral:#e4572e;--muted:#52657d;--line:#d8cfba;--radius:16px}
+:root{color-scheme:light;--ink:#0a1c33;--ink2:#14365e;--paper:#f4f7fb;--card:#ffffff;--teal:#065f57;--mint:#0f766e;--amber:#ffb454;--coral:#b42318;--muted:#33475f;--line:#b8c7da;--radius:16px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);background-image:linear-gradient(#e7dfca 1px,transparent 1px),linear-gradient(90deg,#e7dfca 1px,transparent 1px);background-size:28px 28px;line-height:1.55}
@@ -133,3 +133,89 @@ html[data-theme="dark"] footer a{color:#e8f0fa}
 html[data-theme="dark"] .stats article,html[data-theme="dark"] .panel,html[data-theme="dark"] .faq details{border-color:#35507a}
 @media(max-width:700px){.topbar{gap:8px;padding:10px 12px}.brand{font-size:1rem}}
 @media print{#packs,#interview,.search-panel,#themeToggle{display:none!important}}
+
+
+/* v4 readability/contrast fix (16 Dec 2026): plain background, dark clear text in light mode */
+body{background:var(--paper);background-image:none;color:var(--ink);font-size:16.5px}
+main p,main li,main label,main summary{color:var(--ink)}
+.definition{color:#162f4d;font-weight:500}
+.honesty{color:#243d5c;font-size:.95rem;font-weight:600}
+.kicker{color:#04584f}
+.muted,.small,.stats span,.item small{color:var(--muted)}
+.stats span{font-size:.88rem;font-weight:700}
+.panel,.stats article,.faq details{background:#fff;border-color:#18385f;box-shadow:4px 4px 0 #cfdce9}
+.topbar{background:#0a1c33;color:#fff}
+.topbar nav a{color:#ffffff;font-weight:650}
+.topbar nav a:hover,.topbar nav a:focus-visible{background:#1d4b7d;color:#fff}
+.creator{color:#ffd28a;font-weight:750}
+.scan-card,.flashcard{background:#0a1c33;color:#fff}
+.scan-card span,.flashcard small{color:#7ef0d4}
+.scan-card p{color:#eef6ff}
+.badge{background:#ffb454;color:#201203}
+.badge.neutral{background:#dbeafe;color:#0a2a4d}
+label{color:#0a1c33;font-weight:750}
+input,select,textarea{background:#fff;color:#0a1c33;border-color:#5b748f;font-weight:550}
+input::placeholder,textarea::placeholder{color:#425a74;opacity:1;font-weight:550}
+input:focus,select:focus,textarea:focus{outline:3px solid #0f766e;border-color:#04584f}
+.button{background:#fff;color:#0a1c33;border-color:#0a1c33}
+.button.primary{background:#0a2f57;color:#fff;border-color:#0a2f57}
+.button.accent{background:#04584f;color:#fff;border-color:#04584f}
+.button.ghost{background:#fff;color:#0a1c33}
+.button.danger{background:#fff;color:#9b1c12;border-color:#9b1c12}
+.button:disabled{opacity:1;background:#d9e2ee;color:#33475f;border-color:#7d93ab}
+.chips button{background:#fff;color:#04584f;border-color:#04584f;font-weight:750}
+.chips button:hover{background:#04584f;color:#fff}
+.upload{color:#04584f;border-color:#04584f;background:#fff}
+.status{color:#14365e;font-weight:650}
+.answer-box,.list-box .item,.quiz-q,.formula-list p{background:#edf3fa;border-color:#a9bfd6;color:#0a1c33}
+.answer-box .result{color:#04584f}
+.mini-btn{background:#fff;color:#0a1c33;border-color:#0a1c33}
+.rate.again{color:#9b1c12;border-color:#9b1c12}
+.rate.hard{color:#92400e;border-color:#92400e}
+.rate.good{color:#04584f;border-color:#04584f}
+.rate.easy{color:#1d4ed8;border-color:#1d4ed8}
+.quiz-q .options button{background:#fff;color:#0a1c33;border-color:#5b748f;font-weight:600}
+.quiz-q .options button.correct{background:#c9f2e4;color:#043f38;border-color:#04584f}
+.quiz-q .options button.wrong{background:#ffe0d6;color:#7a170d;border-color:#9b1c12}
+.camera-placeholder{color:#eef6ff}
+.heatmap div{background:#dbeafe;border-color:#93b4d4}
+.heatmap div.on{background:#04584f}
+main a:not(.button){color:#075985;font-weight:700}
+footer,footer a{color:#0a1c33}
+.button:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+
+/* dark mode: keep every control/card readable too */
+html[data-theme="dark"]{color-scheme:dark;--ink:#f2f7ff;--ink2:#dbeafe;--paper:#081426;--card:#10243e;--teal:#5eead4;--mint:#5eead4;--coral:#fda29b;--muted:#c4d6ec;--line:#3b5b84}
+html[data-theme="dark"] body{background:#081426;background-image:none;color:#f2f7ff}
+html[data-theme="dark"] main p,html[data-theme="dark"] main li,html[data-theme="dark"] main label,html[data-theme="dark"] main summary{color:#f2f7ff}
+html[data-theme="dark"] .definition,html[data-theme="dark"] .honesty{color:#e6f0fd}
+html[data-theme="dark"] .kicker{color:#5eead4}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .stats article,html[data-theme="dark"] .faq details{background:#10243e;border-color:#5b82ad;box-shadow:4px 4px 0 #020b18}
+html[data-theme="dark"] .scan-card,html[data-theme="dark"] .flashcard{background:#020f22;color:#fff;border:2px solid #5b82ad}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#07172d;color:#fff;border-color:#7ea6d8}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#c4d6ec;opacity:1}
+html[data-theme="dark"] .button,html[data-theme="dark"] .button.ghost,html[data-theme="dark"] .mini-btn{background:#10243e;color:#fff;border-color:#a9c6e8}
+html[data-theme="dark"] .button.primary{background:#ffb454;color:#201203;border-color:#ffb454}
+html[data-theme="dark"] .button.accent{background:#0f766e;color:#fff;border-color:#5eead4}
+html[data-theme="dark"] .button.danger{background:#2a0f0d;color:#fecdc2;border-color:#fda29b}
+html[data-theme="dark"] .button:disabled{background:#243a57;color:#dbeafe;border-color:#5b82ad}
+html[data-theme="dark"] .chips button,html[data-theme="dark"] .upload{background:#07172d;color:#5eead4;border-color:#5eead4}
+html[data-theme="dark"] .chips button:hover{background:#0f766e;color:#fff}
+html[data-theme="dark"] .answer-box,html[data-theme="dark"] .list-box .item,html[data-theme="dark"] .quiz-q,html[data-theme="dark"] .formula-list p{background:#07172d;border-color:#3b5b84;color:#f2f7ff}
+html[data-theme="dark"] .answer-box .result{color:#5eead4}
+html[data-theme="dark"] .badge{background:#ffb454;color:#201203}
+html[data-theme="dark"] .badge.neutral{background:#1d4b7d;color:#fff}
+html[data-theme="dark"] .status{color:#dbeafe}
+html[data-theme="dark"] .muted,html[data-theme="dark"] .stats span,html[data-theme="dark"] .item small{color:#c4d6ec}
+html[data-theme="dark"] .rate.again{color:#fecdc2;border-color:#fda29b}
+html[data-theme="dark"] .rate.hard{color:#fed7aa;border-color:#fdba74}
+html[data-theme="dark"] .rate.good{color:#5eead4;border-color:#5eead4}
+html[data-theme="dark"] .rate.easy{color:#bfdbfe;border-color:#93c5fd}
+html[data-theme="dark"] .quiz-q .options button{background:#10243e;color:#fff;border-color:#7ea6d8}
+html[data-theme="dark"] .quiz-q .options button.correct{background:#064e3b;color:#d1fae5;border-color:#5eead4}
+html[data-theme="dark"] .quiz-q .options button.wrong{background:#5b1a12;color:#ffe4e0;border-color:#fda29b}
+html[data-theme="dark"] .heatmap div{background:#1d3d63;border-color:#5b82ad}
+html[data-theme="dark"] .heatmap div.on{background:#2dd4bf}
+html[data-theme="dark"] main a:not(.button){color:#7dd3fc}
+html[data-theme="dark"] footer,html[data-theme="dark"] footer a{color:#f2f7ff}
+html[data-theme="dark"] #globalResults a.item{color:#f2f7ff}
