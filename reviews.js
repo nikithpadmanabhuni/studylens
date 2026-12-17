@@ -1,0 +1,12 @@
+(function(){var sec=document.querySelector('.site-reviews');if(!sec)return;var site=sec.dataset.site||'website',key='reviews-'+site+'-v1',started=Date.now();var form=sec.querySelector('form'),list=sec.querySelector('.rv-list'),msg=sec.querySelector('.rv-msg');
+function load(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
+function render(){var items=load().filter(function(r){return r.rating>=4});list.textContent='';if(!items.length){var p=document.createElement('p');p.textContent='No public reviews yet. Be the first to review.';list.appendChild(p);return}items.slice().reverse().forEach(function(r){var c=document.createElement('div');c.className='rv-card';var s=document.createElement('div');s.className='rv-stars';s.textContent='★★★★★'.slice(0,r.rating);var n=document.createElement('div');n.className='rv-name';n.textContent=r.name;var t=document.createElement('p');t.textContent=r.text;c.append(s,n,t);list.appendChild(c)})}
+render();
+form.addEventListener('submit',function(e){e.preventDefault();if(form.company.value)return;if(Date.now()-started<3000){msg.textContent='Please take a moment and try again.';return}var last=+localStorage.getItem(key+'-last')||0;if(Date.now()-last<60000){msg.textContent='Please wait one minute before another review.';return}
+var name=form.rvname.value.trim().replace(/<[^>]*>/g,'').slice(0,60);var text=form.rvtext.value.trim().replace(/<[^>]*>/g,'').slice(0,500);var rating=parseInt(form.rvrating.value,10);
+if(name.length<2||text.length<3||!(rating>=1&&rating<=5)){msg.textContent='Please enter your name, rating and review.';return}
+if((text.match(/https?:\/\//g)||[]).length>2){msg.textContent='Too many links in review.';return}
+localStorage.setItem(key+'-last',String(Date.now()));
+fetch('https://formsubmit.co/ajax/hjkg67773@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Review for '+site+' ('+rating+' stars)',site:site,name:name,rating:rating,review:text,_template:'table'})}).catch(function(){});
+if(rating>=4){var items=load();items.push({name:name,rating:rating,text:text});localStorage.setItem(key,JSON.stringify(items.slice(-50)));render();msg.textContent='Thank you! Your positive review is shown below.';}else{msg.textContent='Thank you. Your feedback was sent privately to improve this website.';}
+form.reset();started=Date.now();});})();
