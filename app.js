@@ -756,7 +756,7 @@ const INTERVIEW = [
  ['How do you secure a website?','HTTPS, strong passwords with hashing, input validation, parameterised queries, security headers, 2FA and regular updates.'],
  ['What is responsive design?','Design that adapts to phone, tablet and desktop using flexible layouts and media queries, with no horizontal scrolling.'],
  ['What is SEO?','SEO helps search engines crawl, understand and rank pages: good content, titles, meta descriptions, sitemap and fast mobile pages.'],
- ['Tell me about yourself.','I am Nikith Padmanabhuni, B.Tech CSE student at PACE Ongole, graduating 2028. I build websites and Flutter apps with AI, with 9 live websites and 12 certifications including IIT Bombay.'],
+ ['Tell me about yourself.','I am Nikith Padmanabhuni, B.Tech CSE student at PACE Ongole, graduating 2028. I build websites and Flutter apps with AI, with 9 live websites and 13 certifications including IIT Bombay.'],
  ['Tell me about your best project.','StudyLens is my free all-in-one study app: camera OCR, flashcards with spaced repetition, quizzes, planner and focus timer, working offline as a PWA.'],
  ['Why should we hire you?','I ship complete working products, learn fast, and I am available evenings and weekends with college. My live websites prove my work.'],
  ['What is async / await?','Async-await writes asynchronous code in a clean, sequential style. Await pauses that function until a promise resolves, without blocking the page.'],
