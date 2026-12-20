@@ -40,7 +40,7 @@ if (!S.seeded) {
     newCard('What is a primary key?', 'A column that uniquely identifies each row in a database table', 'Computer Science')
   ];
   if (!S.notes.length) S.notes = [{ id:uid(), title:'Welcome to StudyLens', subject:'General', tags:['start'],
-    body:'This is a sample note. Edit or delete it anytime.\nTip: lines like “Term: definition” become flashcards with one tap.\nPhotosynthesis: process by which plants make food using sunlight.\nMitochondria: powerhouse of the cell.', at:new Date().toISOString() }];
+    body:'Welcome to StudyLens notes. Edit or delete this note anytime.\nTip: lines like “Term: definition” become flashcards with one tap.\nPhotosynthesis: process by which plants make food using sunlight.\nMitochondria: powerhouse of the cell.', at:new Date().toISOString() }];
   save();
 }
 
@@ -286,7 +286,7 @@ document.querySelectorAll('[data-sample]').forEach(b => b.onclick = () => {
   if (/html/i.test(b.dataset.sample)) $('subject').value = 'Computer Science';
   explain(); $('workspace').scrollIntoView({ behavior:'smooth' });
 });
-$('demoQuestion').onclick = () => { $('questionText').value = 'Solve x² + 5x + 6 = 0'; $('subject').value = 'Mathematics'; explain(); $('workspace').scrollIntoView({ behavior:'smooth' }); };
+$('practiceQuestion').onclick = () => { $('questionText').value = 'Solve x² + 5x + 6 = 0'; $('subject').value = 'Mathematics'; explain(); $('workspace').scrollIntoView({ behavior:'smooth' }); };
 function speak(text) {
   if (!('speechSynthesis' in window)) { $('confidence').textContent = 'Speech unavailable'; return; }
   speechSynthesis.cancel();
