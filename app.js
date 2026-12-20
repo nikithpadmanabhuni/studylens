@@ -280,10 +280,10 @@ $('nextHint').onclick = () => {
   } else $('answerBox').innerHTML += '<p class="muted">No more hints — show the full answer when ready.</p>';
 };
 $('showAnswer').onclick = () => { if (currentAnswer) { $('answerBox').innerHTML = fullHTML(currentAnswer.answer); $('nextHint').hidden = true; $('showAnswer').hidden = true; } };
-document.querySelectorAll('[data-sample]').forEach(b => b.onclick = () => {
-  $('questionText').value = b.dataset.sample;
-  if (/photosynthesis/i.test(b.dataset.sample)) $('subject').value = 'Science';
-  if (/html/i.test(b.dataset.sample)) $('subject').value = 'Computer Science';
+document.querySelectorAll('[data-practice]').forEach(b => b.onclick = () => {
+  $('questionText').value = b.dataset.practice;
+  if (/photosynthesis/i.test(b.dataset.practice)) $('subject').value = 'Science';
+  if (/html/i.test(b.dataset.practice)) $('subject').value = 'Computer Science';
   explain(); $('workspace').scrollIntoView({ behavior:'smooth' });
 });
 $('practiceQuestion').onclick = () => { $('questionText').value = 'Solve x² + 5x + 6 = 0'; $('subject').value = 'Mathematics'; explain(); $('workspace').scrollIntoView({ behavior:'smooth' }); };
