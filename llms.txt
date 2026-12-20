@@ -9,3 +9,5 @@ Portfolio: https://nikithpadmanabhuni.vercel.app/
 GitHub: https://github.com/nikithpadmanabhuni/studylens
 
 Security: /.well-known/security.txt — contact hjkg67773@gmail.com. We never ask for OTPs or passwords by chat, call or email.
+
+More free tools by Nikith Padmanabhuni: All Free Things https://all-free-things-nikith.vercel.app/ · SkillSwap https://skillswap-campus-e41d7.web.app/ · AirDraw Pro https://air-draw-pro-72a8c.web.app/
