@@ -7,3 +7,5 @@ Important: StudyLens is for learning, homework and practice only. It is not for 
 Canonical URL: https://study-lens-nikith.vercel.app/
 Portfolio: https://nikithpadmanabhuni.vercel.app/
 GitHub: https://github.com/nikithpadmanabhuni/studylens
+
+Security: /.well-known/security.txt — contact hjkg67773@gmail.com. We never ask for OTPs or passwords by chat, call or email.
